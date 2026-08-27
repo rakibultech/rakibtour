@@ -1,10 +1,33 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { getFlights } from "../data/flightsData";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+
+function airlineInitials(name) {
+  return name
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return "";
+  const d = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
 
 function FlightResults() {
   const location = useLocation();
   const navigate = useNavigate();
   const { search } = location.state || {};
+  useDocumentTitle("Flight Results", "Available flights for your selected route and dates.");
 
   if (!search) {
     return (
@@ -26,7 +49,7 @@ function FlightResults() {
   const route = `${search.from} → ${search.to}`;
 
   const handleBook = (flight) => {
-    navigate("/flight-booking", { state: { flight, search } });
+    navigate("/booking", { state: { type: "flight", item: flight, search } });
   };
 
   return (
@@ -35,8 +58,8 @@ function FlightResults() {
         {/* Search Summary */}
         <div className="bg-white rounded-xl shadow-md p-6 mb-6">
           <h1 className="text-2xl font-bold text-gray-800 mb-2">✈️ {route}</h1>
-          <div className="flex gap-4 text-gray-600">
-            <span>📅 Depart: {search.departDate}</span>
+          <div className="flex flex-wrap gap-4 text-gray-600">
+            <span>📅 Depart: {formatDate(search.departDate)}</span>
             <span>👥 {search.passengers} Passenger(s)</span>
             {search.tripType === "roundtrip" && <span>🔄 Round Trip</span>}
           </div>
@@ -64,11 +87,16 @@ function FlightResults() {
               >
                 <div className="flex flex-wrap justify-between items-center gap-4">
                   {/* Airline Info */}
-                  <div className="min-w-[120px]">
-                    <p className="font-bold text-lg text-gray-800">
-                      {flight.airline}
-                    </p>
-                    <p className="text-sm text-gray-500">{flight.flightNo}</p>
+                  <div className="flex items-center gap-3 min-w-[160px]">
+                    <div className="shrink-0 w-11 h-11 rounded-full bg-blue-50 text-blue-700 font-bold flex items-center justify-center">
+                      {airlineInitials(flight.airline)}
+                    </div>
+                    <div>
+                      <p className="font-bold text-gray-800">
+                        {flight.airline}
+                      </p>
+                      <p className="text-sm text-gray-500">{flight.flightNo}</p>
+                    </div>
                   </div>
 
                   {/* Flight Time */}
@@ -97,6 +125,14 @@ function FlightResults() {
                         </p>
                         <p className="text-sm text-gray-500">{search.to}</p>
                       </div>
+                    </div>
+                    <div className="flex justify-center gap-3 mt-3">
+                      <span className="text-xs bg-gray-100 text-gray-600 px-2.5 py-1 rounded-full">
+                        {flight.cabinClass}
+                      </span>
+                      <span className="text-xs bg-gray-100 text-gray-600 px-2.5 py-1 rounded-full">
+                        🧳 {flight.baggage}
+                      </span>
                     </div>
                   </div>
 

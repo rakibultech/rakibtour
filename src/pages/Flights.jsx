@@ -1,8 +1,22 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { flightsData } from "../data/flightsData";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+
+// Derived straight from flightsData so the routes shown are always real
+// routes with a real "from" price — never hardcoded, never out of sync.
+const popularRoutes = Object.entries(flightsData).map(([route, flights]) => ({
+  route,
+  fromPrice: Math.min(...flights.map((f) => f.price)),
+}));
 
 function Flights() {
   const navigate = useNavigate();
+  const formRef = useRef(null);
+  useDocumentTitle(
+    "Flights",
+    "Search and compare flight options for popular international routes from Dhaka.",
+  );
   const [search, setSearch] = useState({
     from: "",
     to: "",
@@ -25,6 +39,12 @@ function Flights() {
     navigate("/flight-results", { state: { search } });
   };
 
+  const handleRouteClick = (route) => {
+    const [from, to] = route.split("→");
+    setSearch((prev) => ({ ...prev, from, to }));
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
   return (
     <div>
       {/* Hero Section */}
@@ -40,7 +60,7 @@ function Flights() {
       </div>
 
       {/* Search Form */}
-      <div className="container mx-auto px-6 -mt-10">
+      <div ref={formRef} className="container mx-auto px-6 -mt-10">
         <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8">
           <form onSubmit={handleSearch}>
             {/* Trip Type Toggle */}
@@ -157,23 +177,23 @@ function Flights() {
         </div>
       </div>
 
-      {/* Popular Routes */}
+      {/* Popular Routes — derived from real flight data, click to prefill search */}
       <div className="container mx-auto px-6 py-16">
         <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">
           🌍 Popular Routes
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {["DXB → DAC", "DAC → JFK", "DAC → LHR", "DAC → KUL"].map(
-            (route, i) => (
-              <div
-                key={i}
-                className="bg-gray-50 p-4 rounded-xl text-center hover:bg-orange-50 cursor-pointer transition"
-              >
-                <p className="font-semibold text-gray-700">✈️ {route}</p>
-                <p className="text-sm text-gray-500">from $299</p>
-              </div>
-            ),
-          )}
+          {popularRoutes.map(({ route, fromPrice }) => (
+            <button
+              key={route}
+              type="button"
+              onClick={() => handleRouteClick(route)}
+              className="bg-gray-50 p-4 rounded-xl text-center hover:bg-orange-50 hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <p className="font-semibold text-gray-700">✈️ {route}</p>
+              <p className="text-sm text-gray-500">from ${fromPrice}</p>
+            </button>
+          ))}
         </div>
       </div>
     </div>

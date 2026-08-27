@@ -1,11 +1,8 @@
 import { Link } from "react-router-dom";
 
 function Footer() {
-  // Scroll to top when a footer link is clicked
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
+  // Note: scroll-to-top on navigation is already handled globally by
+  // <ScrollToTop /> in App.jsx, so footer links don't need their own handler.
   return (
     <footer className="bg-gray-900 text-white">
       <div className="container mx-auto px-6 py-12">
@@ -46,6 +43,11 @@ function Footer() {
                   className="hover:text-orange-500 transition"
                 >
                   Flights
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-orange-500 transition">
+                  About Us
                 </Link>
               </li>
               <li>

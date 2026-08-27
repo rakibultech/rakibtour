@@ -1,6 +1,11 @@
 import { useState } from "react";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
 function Contact() {
+  useDocumentTitle(
+    "Contact",
+    "Get in touch with RakibTour via WhatsApp, phone, or email to plan your next trip.",
+  );
   const [formData, setFormData] = useState({
     name: "",
     email: "",

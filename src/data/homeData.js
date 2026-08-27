@@ -56,7 +56,7 @@ export const popularDestinations = [
     name: "Turkey",
     tagline: "Where East Meets West",
     price: 84999,
-    image: "https://images.unsplash.com/photo-1527838832700-5055b7d1d5e9?w=600",
+    image: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=600",
   },
   {
     name: "Malaysia",

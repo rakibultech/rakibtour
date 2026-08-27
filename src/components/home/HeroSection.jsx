@@ -28,7 +28,10 @@ function HeroSection() {
   return (
     <section
       className="relative min-h-screen flex items-center justify-center bg-cover bg-center"
-      style={{ backgroundImage: 'url("/hero-bg.webp")' }}
+      style={{
+        backgroundImage:
+          'url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920")',
+      }}
     >
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
       <div className="absolute inset-0 pointer-events-none overflow-hidden">

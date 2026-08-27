@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { toursData } from "../data/toursData";
 import { popularDestinations, whyChooseCards, reviews } from "../data/homeData";
-import { getTourPriceBDT, getDiscount } from "../utils/priceHelpers";
+import { getDiscount } from "../utils/priceHelpers";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
 // Import all components
 import HeroSection from "../components/home/HeroSection";
@@ -16,6 +17,11 @@ import NewsletterCTA from "../components/home/NewsletterCTA";
 import FinalCTA from "../components/home/FinalCTA";
 
 function Home() {
+  useDocumentTitle(
+    undefined,
+    "Handpicked international tour packages, visa services, and flight booking from Bangladesh — RakibTour.",
+  );
+
   // Animated counters state
   const [counts, setCounts] = useState({
     travelers: 0,
@@ -47,12 +53,12 @@ function Home() {
     animate(98, "satisfaction", 2000);
   }, []);
 
-  // Prepare featured tours (first 6 with prices)
+  // Prepare featured tours (first 6). Price and rating come straight from
+  // toursData.js (single source of truth) — only the "you save" figure is
+  // derived here.
   const featuredTours = toursData.slice(0, 6).map((tour) => ({
     ...tour,
-    priceBDT: getTourPriceBDT(tour.name),
-    discount: getDiscount(getTourPriceBDT(tour.name)),
-    rating: (4.8 + Math.random() * 0.2).toFixed(1),
+    discount: getDiscount(tour.priceBDT),
   }));
 
   return (

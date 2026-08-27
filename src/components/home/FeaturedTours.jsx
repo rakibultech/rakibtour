@@ -40,7 +40,7 @@ function FeaturedTours({ tours }) {
                   </h3>
                   <div className="flex items-center gap-1">
                     <span className="text-yellow-400">⭐</span>
-                    <span className="text-sm text-gray-600">{tour.rating}</span>
+                    <span className="text-sm text-gray-600">{tour.rating.toFixed(1)}</span>
                   </div>
                 </div>
                 <p className="text-gray-500 text-sm mb-3">

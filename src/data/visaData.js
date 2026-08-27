@@ -5,8 +5,19 @@ export const visaData = [
     image: "/images/visa/United kingdom.jpg",
     price: "$199",
     processing: "15-20 days",
+    validity: "6 months",
+    entryType: "Multiple Entry",
+    stayDuration: "Up to 6 months per visit",
     description:
       "UK Tourist Visa - Visit London, Manchester, and beautiful British countryside.",
+    documents: [
+      "Valid passport (6 months validity)",
+      "Bank statement (last 6 months)",
+      "Proof of accommodation",
+      "Return flight itinerary",
+      "Employment/business documents",
+      "Travel insurance",
+    ],
   },
   {
     id: "usa",
@@ -14,8 +25,19 @@ export const visaData = [
     image: "/images/visa/usa.jpg",
     price: "$249",
     processing: "20-30 days",
+    validity: "Up to 10 years",
+    entryType: "Multiple Entry",
+    stayDuration: "Up to 6 months per visit",
     description:
       "USA B1/B2 Tourist Visa - Explore New York, California, Florida and more.",
+    documents: [
+      "Valid passport",
+      "DS-160 confirmation page",
+      "Visa interview appointment",
+      "Bank statement (last 6 months)",
+      "Employment verification letter",
+      "Passport-size photo (US visa spec)",
+    ],
   },
   {
     id: "schengen",
@@ -23,8 +45,19 @@ export const visaData = [
     image: "/images/visa/europe.jpg",
     price: "$179",
     processing: "15-20 days",
+    validity: "90 days within a 180-day period",
+    entryType: "Multiple Entry",
+    stayDuration: "Up to 90 days",
     description:
       "Schengen Visa - Visit 27 European countries including France, Germany, Italy.",
+    documents: [
+      "Valid passport (3 months beyond stay)",
+      "Travel insurance (min. €30,000 coverage)",
+      "Confirmed round-trip flight",
+      "Hotel bookings for entire stay",
+      "Bank statement (last 3 months)",
+      "Cover letter & travel itinerary",
+    ],
   },
   {
     id: "canada",
@@ -32,8 +65,19 @@ export const visaData = [
     image: "/images/visa/canada.jpg",
     price: "$229",
     processing: "20-30 days",
+    validity: "Up to 10 years or passport expiry",
+    entryType: "Multiple Entry",
+    stayDuration: "Up to 6 months per visit",
     description:
       "Canada Tourist Visa - Experience Niagara Falls, Banff, Toronto and Vancouver.",
+    documents: [
+      "Valid passport",
+      "Bank statement (last 6 months)",
+      "Employment letter / business registration",
+      "Invitation letter (if applicable)",
+      "Biometrics enrollment",
+      "Travel history / previous visas",
+    ],
   },
   {
     id: "australia",
@@ -41,8 +85,19 @@ export const visaData = [
     image: "/images/visa/austraia.jpg",
     price: "$259",
     processing: "25-35 days",
+    validity: "Up to 12 months",
+    entryType: "Multiple Entry",
+    stayDuration: "Up to 3 months per visit",
     description:
       "Australia Tourist Visa - Visit Sydney Opera House, Great Barrier Reef.",
+    documents: [
+      "Valid passport",
+      "Bank statement (last 3 months)",
+      "Employment verification letter",
+      "Health & character declarations",
+      "Return flight itinerary",
+      "Travel insurance",
+    ],
   },
   {
     id: "thailand",
@@ -50,7 +105,17 @@ export const visaData = [
     image: "/images/visa/thailand.jpg",
     price: "$89",
     processing: "5-7 days",
+    validity: "3 months",
+    entryType: "Single Entry",
+    stayDuration: "Up to 60 days",
     description:
       "Thailand Tourist Visa - Easy processing for Bangladeshi travelers.",
+    documents: [
+      "Valid passport (6 months validity)",
+      "Passport-size photo",
+      "Confirmed return flight ticket",
+      "Hotel booking confirmation",
+      "Bank statement (last 3 months)",
+    ],
   },
 ];

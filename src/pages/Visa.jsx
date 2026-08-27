@@ -1,8 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { visaData } from "../data/visaData";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
 function Visa() {
   const navigate = useNavigate();
+  useDocumentTitle(
+    "Visa Services",
+    "Fast, reliable visa processing for the UK, USA, Schengen, Canada, Australia, and Thailand.",
+  );
 
   return (
     <div>

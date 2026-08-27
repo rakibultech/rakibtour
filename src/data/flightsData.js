@@ -9,6 +9,8 @@ export const flightsData = {
       duration: "4h 30m",
       price: 299,
       stops: "Non-stop",
+      cabinClass: "Economy",
+      baggage: "20kg checked",
     },
     {
       id: 2,
@@ -19,6 +21,8 @@ export const flightsData = {
       duration: "4h 30m",
       price: 249,
       stops: "Non-stop",
+      cabinClass: "Economy",
+      baggage: "20kg checked",
     },
   ],
   "DAC→JFK": [
@@ -31,6 +35,8 @@ export const flightsData = {
       duration: "18h",
       price: 899,
       stops: "1 stop (DOH)",
+      cabinClass: "Economy",
+      baggage: "20kg checked",
     },
   ],
   "DAC→LHR": [
@@ -43,6 +49,8 @@ export const flightsData = {
       duration: "11h 30m",
       price: 749,
       stops: "Non-stop",
+      cabinClass: "Economy",
+      baggage: "20kg checked",
     },
     {
       id: 5,
@@ -53,6 +61,8 @@ export const flightsData = {
       duration: "12h",
       price: 649,
       stops: "Non-stop",
+      cabinClass: "Economy",
+      baggage: "20kg checked",
     },
   ],
   "DAC→KUL": [
@@ -65,6 +75,8 @@ export const flightsData = {
       duration: "4h 5m",
       price: 299,
       stops: "Non-stop",
+      cabinClass: "Economy",
+      baggage: "20kg checked",
     },
     {
       id: 7,
@@ -75,6 +87,8 @@ export const flightsData = {
       duration: "4h 5m",
       price: 199,
       stops: "Non-stop",
+      cabinClass: "Economy",
+      baggage: "20kg checked",
     },
   ],
   // ADD MORE ROUTES HERE:
@@ -88,6 +102,8 @@ export const flightsData = {
       duration: "3h",
       price: 249,
       stops: "Non-stop",
+      cabinClass: "Economy",
+      baggage: "20kg checked",
     },
   ],
   "DAC→SIN": [
@@ -100,6 +116,8 @@ export const flightsData = {
       duration: "4h 30m",
       price: 399,
       stops: "Non-stop",
+      cabinClass: "Economy",
+      baggage: "20kg checked",
     },
   ],
   "DAC→MLE": [
@@ -112,6 +130,8 @@ export const flightsData = {
       duration: "3h 30m",
       price: 349,
       stops: "Non-stop",
+      cabinClass: "Economy",
+      baggage: "20kg checked",
     },
   ],
   "DAC→IST": [
@@ -124,6 +144,8 @@ export const flightsData = {
       duration: "7h 30m",
       price: 549,
       stops: "Non-stop",
+      cabinClass: "Economy",
+      baggage: "20kg checked",
     },
   ],
 };
@@ -133,9 +155,6 @@ export const getFlights = (from, to) => {
   const fromCode = from.toUpperCase().trim();
   const toCode = to.toUpperCase().trim();
   const route = `${fromCode}→${toCode}`;
-
-  console.log("Searching for route:", route); // Helps debug
-  console.log("Available routes:", Object.keys(flightsData));
 
   return flightsData[route] || [];
 };

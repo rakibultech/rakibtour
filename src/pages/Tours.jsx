@@ -1,8 +1,14 @@
 import { useNavigate } from "react-router-dom";
 import { toursData } from "../data/toursData";
+import { formatBDT } from "../utils/priceHelpers";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
 function Tours() {
   const navigate = useNavigate();
+  useDocumentTitle(
+    "Tours",
+    "Browse all RakibTour international tour packages — destinations, prices, and durations at a glance.",
+  );
 
   return (
     <div>
@@ -34,7 +40,7 @@ function Tours() {
                   className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                 />
                 <div className="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                  {tour.price}
+                  {formatBDT(tour.priceBDT)}
                 </div>
               </div>
               <div className="p-5">

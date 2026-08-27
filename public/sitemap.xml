@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Replace https://your-deployed-domain.example.com with the real deployed
+  URL once this project is live. Tour/visa detail pages are listed
+  explicitly since the underlying data is static and known at build time.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://your-deployed-domain.example.com/</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/tours</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/tour/maldives</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/tour/thailand</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/tour/coxsbazar</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/tour/dubai</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/tour/turkey</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/tour/umrah</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/tour/egypt</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/tour/india</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/tour/pakistan</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/tour/china</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/visa</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/visa/uk</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/visa/usa</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/visa/schengen</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/visa/canada</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/visa/australia</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/visa/thailand</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/flights</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/about</loc></url>
+  <url><loc>https://your-deployed-domain.example.com/contact</loc></url>
+</urlset>

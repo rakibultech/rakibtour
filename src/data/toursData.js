@@ -1,9 +1,13 @@
+// Single source of truth for tour pricing: `priceBDT` is a plain number (BDT).
+// Use `formatBDT()` from `src/utils/priceHelpers.js` wherever a price needs to
+// be displayed, so every page always shows the exact same figure.
 export const toursData = [
   {
     id: "maldives",
     name: "Maldives Paradise",
     country: "Maldives",
-    price: "৳ 1320,00",
+    priceBDT: 132000,
+    rating: 4.9,
     days: "5 Days / 4 Nights",
     image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600",
     description:
@@ -19,7 +23,8 @@ export const toursData = [
     id: "thailand",
     name: "Amazing Thailand",
     country: "Thailand",
-    price: "৳ 69,000",
+    priceBDT: 69000,
+    rating: 4.8,
     days: "6 Days / 5 Nights",
     image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600",
     description:
@@ -35,7 +40,8 @@ export const toursData = [
     id: "coxsbazar",
     name: "Cox's Bazar Sea Beach",
     country: "Bangladesh",
-    price: "৳12,999",
+    priceBDT: 12999,
+    rating: 4.7,
     days: "3 Days / 2 Nights",
     image: "https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?w=600",
     description:
@@ -51,7 +57,8 @@ export const toursData = [
     id: "dubai",
     name: "Dubai Luxury Tour",
     country: "UAE",
-    price: "৳ 80,000",
+    priceBDT: 80000,
+    rating: 4.9,
     days: "5 Days / 4 Nights",
     image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600",
     description:
@@ -62,9 +69,10 @@ export const toursData = [
     id: "turkey",
     name: "Turkish Delight",
     country: "Turkey",
-    price: "৳ 214,000",
+    priceBDT: 214000,
+    rating: 5.0,
     days: "8 Days / 7 Nights",
-    image: "https://images.unsplash.com/photo-1527838832700-5055b7d1d5e9?w=600",
+    image: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=600",
     description:
       "Discover Istanbul, Cappadocia, and Pamukkale on this incredible Turkey journey.",
     highlights: [
@@ -78,7 +86,8 @@ export const toursData = [
     id: "umrah",
     name: "Umrah Package",
     country: "Saudi Arabia",
-    price: "৳ 114099",
+    priceBDT: 114099,
+    rating: 4.9,
     days: "10 Days / 9 Nights",
     image: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=600",
     description:
@@ -87,14 +96,15 @@ export const toursData = [
       "Makkah Hotel",
       "Madinah Visit",
       "Ziyarat Tours",
-      "24/7 Support",
+      "Rawdah Visit",
     ],
   },
   {
     id: "egypt",
     name: "Egypt Ancient Wonders",
     country: "Egypt",
-    price: "৳ 114000",
+    priceBDT: 114000,
+    rating: 4.8,
     days: "7 Days / 6 Nights",
     image: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=600",
     description:
@@ -110,7 +120,8 @@ export const toursData = [
     id: "india",
     name: "Incredible India",
     country: "India",
-    price: "৳ 40,000",
+    priceBDT: 40000,
+    rating: 4.7,
     days: "6 Days / 5 Nights",
     image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600",
     description:
@@ -121,9 +132,10 @@ export const toursData = [
     id: "pakistan",
     name: "Pakistan Northern Explorer",
     country: "Pakistan",
-    price: "৳ 70,000",
+    priceBDT: 70000,
+    rating: 4.8,
     days: "7 Days / 6 Nights",
-    image: "https://images.unsplash.com/photo-1590036575180-0d33b055c6b6?w=600",
+    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600",
     description:
       "Explore Hunza Valley, Naran, and the beautiful mountains of Northern Pakistan.",
     highlights: ["Hunza Valley", "Attabad Lake", "Fairy Meadows", "Local Food"],
@@ -132,7 +144,8 @@ export const toursData = [
     id: "china",
     name: "China Grand Tour",
     country: "China",
-    price: "৳ 150,000",
+    priceBDT: 150000,
+    rating: 4.9,
     days: "9 Days / 8 Nights",
     image: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=600",
     description:

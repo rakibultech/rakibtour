@@ -1,10 +1,16 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { visaData } from "../data/visaData";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
 function VisaDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const visa = visaData.find((v) => v.id === id);
+
+  useDocumentTitle(
+    visa ? `${visa.country} Visa` : "Visa Not Found",
+    visa?.description,
+  );
 
   if (!visa) {
     return (
@@ -31,7 +37,7 @@ function VisaDetail() {
           backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(${visa.image})`,
         }}
       >
-        <div className="absolute inset-0 flex items-center justify-center text-center">
+        <div className="absolute inset-0 flex items-center justify-center text-center px-6">
           <div>
             <h1 className="text-5xl font-bold text-white mb-4">
               {visa.country} Visa
@@ -51,32 +57,54 @@ function VisaDetail() {
             <h2 className="text-3xl font-bold text-gray-800 mb-4">
               Visa Information
             </h2>
-            <p className="text-gray-600 leading-relaxed mb-6">
+            <p className="text-gray-600 leading-relaxed mb-8">
               {visa.description}
             </p>
+
+            {/* Visa at a glance */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+              <div className="text-center p-4 bg-gray-50 rounded-xl">
+                <div className="text-2xl mb-1">⏱️</div>
+                <p className="font-semibold text-gray-800 text-sm">
+                  {visa.processing}
+                </p>
+                <p className="text-xs text-gray-500">Processing Time</p>
+              </div>
+              <div className="text-center p-4 bg-gray-50 rounded-xl">
+                <div className="text-2xl mb-1">📆</div>
+                <p className="font-semibold text-gray-800 text-sm">
+                  {visa.validity}
+                </p>
+                <p className="text-xs text-gray-500">Visa Validity</p>
+              </div>
+              <div className="text-center p-4 bg-gray-50 rounded-xl">
+                <div className="text-2xl mb-1">🔁</div>
+                <p className="font-semibold text-gray-800 text-sm">
+                  {visa.entryType}
+                </p>
+                <p className="text-xs text-gray-500">Entry Type</p>
+              </div>
+              <div className="text-center p-4 bg-gray-50 rounded-xl">
+                <div className="text-2xl mb-1">🗓️</div>
+                <p className="font-semibold text-gray-800 text-sm">
+                  {visa.stayDuration}
+                </p>
+                <p className="text-xs text-gray-500">Stay Duration</p>
+              </div>
+            </div>
 
             <h3 className="text-2xl font-bold text-gray-800 mb-4">
               Required Documents
             </h3>
             <ul className="space-y-2 mb-8">
-              <li className="flex items-center gap-2 text-gray-600">
-                ✅ Valid Passport (6 months validity)
-              </li>
-              <li className="flex items-center gap-2 text-gray-600">
-                ✅ 2 Passport Size Photos
-              </li>
-              <li className="flex items-center gap-2 text-gray-600">
-                ✅ Bank Statement (last 6 months)
-              </li>
-              <li className="flex items-center gap-2 text-gray-600">
-                ✅ Flight Itinerary
-              </li>
-              <li className="flex items-center gap-2 text-gray-600">
-                ✅ Hotel Booking Confirmation
-              </li>
-              <li className="flex items-center gap-2 text-gray-600">
-                ✅ Travel Insurance
-              </li>
+              {visa.documents.map((doc) => (
+                <li
+                  key={doc}
+                  className="flex items-center gap-2 text-gray-600 py-2.5 border-b border-gray-100"
+                >
+                  ✅ {doc}
+                </li>
+              ))}
             </ul>
 
             <h3 className="text-2xl font-bold text-gray-800 mb-4">
@@ -120,12 +148,19 @@ function VisaDetail() {
                   <span>Processing: {visa.processing}</span>
                 </div>
                 <div className="flex items-center gap-3 text-gray-700">
+                  <span className="text-xl">📆</span>
+                  <span>Validity: {visa.validity}</span>
+                </div>
+                <div className="flex items-center gap-3 text-gray-700">
                   <span className="text-xl">✅</span>
                   <span>90%+ Success Rate</span>
                 </div>
               </div>
 
-              <button className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 rounded-xl font-semibold text-lg hover:from-blue-600 hover:to-blue-700 transition mb-3">
+              <button
+                onClick={() => navigate("/booking", { state: { type: "visa", item: visa } })}
+                className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 rounded-xl font-semibold text-lg hover:from-blue-600 hover:to-blue-700 transition mb-3"
+              >
                 Start Application →
               </button>
 
